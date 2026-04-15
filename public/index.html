@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mensajes de la Humanidad</title>
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin=""
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="layout">
+      <aside id="sidebar">
+        <h1>🌍 Mensajes de la Humanidad</h1>
+        <p class="subtitle">Regístrate, deja tu mensaje y colócalo sobre el mapa mundial.</p>
+
+        <div id="authBox" class="card">
+          <h2>Acceso</h2>
+          <input id="username" type="text" placeholder="Usuario" minlength="3" />
+          <input id="password" type="password" placeholder="Contraseña" minlength="6" />
+          <div class="actions">
+            <button id="registerBtn">Registrarse</button>
+            <button id="loginBtn" class="secondary">Entrar</button>
+          </div>
+          <p id="authStatus" class="status"></p>
+        </div>
+
+        <div id="messageBox" class="card hidden">
+          <h2>Tu mensaje</h2>
+          <p id="userLabel"></p>
+          <textarea
+            id="messageText"
+            placeholder="Escribe algo para la humanidad..."
+            maxlength="300"
+          ></textarea>
+          <div class="location-row">
+            <button id="useMyLocationBtn" class="secondary">Usar mi ubicación</button>
+            <span id="locationLabel">Haz click en el mapa para fijar ubicación</span>
+          </div>
+          <button id="publishBtn">Publicar en el mapa</button>
+          <p id="messageStatus" class="status"></p>
+        </div>
+
+        <div class="card">
+          <h2>Últimos mensajes</h2>
+          <ul id="feed"></ul>
+        </div>
+      </aside>
+
+      <main id="map"></main>
+    </div>
+
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+      crossorigin=""
+    ></script>
+    <script src="app.js"></script>
+  </body>
+</html>
